@@ -53,3 +53,7 @@ Windows용입니다. Python 3.10 이상이 필요합니다.
 python tests/test_model.py
 python tests/test_app.py
 ```
+
+## 라이선스
+
+이 프로젝트의 코드와 문서는 **MIT 라이선스**로 배포합니다([LICENSE](LICENSE)). 인용한 고시·법령·기사·통계는 각 출처의 이용 조건을 따릅니다.
