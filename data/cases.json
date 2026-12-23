@@ -1,0 +1,291 @@
+{
+ "_about": "실제 사업의 공개 수치. 프로그램 기본값을 이 사례에 맞춰 조정하지 않는다.",
+ "ratio": [
+  {
+   "name": "은마 2025-11 고시",
+   "revenue": 173271,
+   "cost": 64638,
+   "prior": 115363,
+   "reported": 94.17,
+   "unit": "억원",
+   "source": "강남구 고시 제2026-80호 '기정'"
+  },
+  {
+   "name": "은마 2026-04 고시",
+   "revenue": 207100,
+   "cost": 81016,
+   "prior": 151661,
+   "reported": 83.14,
+   "unit": "억원",
+   "source": "강남구 고시 제2026-80호 '변경'"
+  },
+  {
+   "name": "은마 2026-11 고시",
+   "revenue": 204780,
+   "cost": 76446,
+   "prior": 156137,
+   "reported": 82.19,
+   "unit": "억원",
+   "source": "https://www.arunews.com/news/articleView.html?idxno=70142"
+  },
+  {
+   "name": "광주 임동2구역",
+   "revenue": 1767.28,
+   "cost": 1563.06,
+   "prior": 199.79,
+   "reported": 102.2,
+   "unit": "억원",
+   "source": "doi:10.30902/jrea.2025.11.1.153"
+  },
+  {
+   "name": "여의도 대교 2026-03",
+   "revenue": 33878.09858,
+   "cost": 17177.79157,
+   "prior": 19735.745,
+   "reported": 84.62,
+   "unit": "억원",
+   "source": "https://www.arunews.com/news/articleView.html?idxno=60262"
+  },
+  {
+   "name": "개포우성1·2차 2026-02",
+   "revenue": 53871.24859,
+   "cost": 13254.32956,
+   "prior": 50530.463,
+   "reported": 80.38,
+   "unit": "억원",
+   "source": "https://www.gncouncil.go.kr/attach/council_text/332/332_11.pdf"
+  },
+  {
+   "name": "개포현대2차 2025",
+   "revenue": 26835.99,
+   "cost": 9461.72,
+   "prior": 17161.41,
+   "reported": 101.24,
+   "unit": "억원",
+   "source": "https://www.gncouncil.go.kr/attach/council_text/329/329_13.pdf"
+  },
+  {
+   "name": "대치쌍용1차 2024-11",
+   "revenue": 26599,
+   "cost": 8095,
+   "prior": 18839,
+   "reported": 98.22,
+   "unit": "억원",
+   "source": "https://www.gncouncil.go.kr/attach/council_text/323/323_3_13.pdf"
+  },
+  {
+   "name": "대치우성1·쌍용2차 2024-11",
+   "revenue": 27888,
+   "cost": 9019,
+   "prior": 23004,
+   "reported": 82.03,
+   "unit": "억원",
+   "source": "https://www.gncouncil.go.kr/attach/council_text/323/323_3_12.pdf"
+  },
+  {
+   "name": "광장극동 2025",
+   "revenue": 36635.2753,
+   "cost": 14660.1895,
+   "prior": 21787.2261,
+   "reported": 100.86,
+   "unit": "억원",
+   "source": "광장극동아파트 정비계획 수립 및 정비구역 지정(안) 공람·공고"
+  },
+  {
+   "name": "가락삼익맨숀 2023-11",
+   "revenue": 18776.2637,
+   "cost": 6723.3311,
+   "prior": 14248.8,
+   "reported": 84.59,
+   "unit": "억원",
+   "source": "송파구 고시 제2023-139호"
+  },
+  {
+   "name": "미아4-1구역 2024-12",
+   "revenue": 8380.63062,
+   "cost": 5163.60533,
+   "prior": 3097.50783,
+   "reported": 103.86,
+   "unit": "억원",
+   "source": "서울특별시고시 제2024-589호"
+  }
+ ],
+ "contribution": [
+  {
+   "name": "은마 84→84㎡ (2025-11)",
+   "value": 27.0,
+   "price": 27.27,
+   "ratio": 94.17,
+   "reported": 1.8,
+   "tol": 0.06,
+   "source": "평가액·분양가는 고시, 비교값 1억8,000만원은 2026-09 보도 https://news.bizwatch.co.kr/article/real_estate/2026/09/24/0002"
+  },
+  {
+   "name": "은마 84→84㎡ (2026-04)",
+   "value": 35.0,
+   "price": 32.3,
+   "ratio": 83.14,
+   "reported": 3.1994,
+   "tol": 0.06,
+   "source": "비교값 3억1,994만원은 2026-05 조합 공개치 https://view.asiae.co.kr/article/2026052111395078817"
+  },
+  {
+   "name": "은마 76→76㎡ (2026-04)",
+   "value": 31.0,
+   "price": 29.98,
+   "ratio": 83.14,
+   "reported": 4.2,
+   "tol": 0.06,
+   "source": "비교값 약 4억2,000만원은 https://bd-notes2155.com/eunma-reconstruction-contribution-calculation/ (블로그)"
+  }
+ ],
+ "public": {
+  "name": "은마 공공주택 의무면적",
+  "site": 222152.3,
+  "far_plan": 250,
+  "far_legal": 300,
+  "far_extra": 331.92,
+  "legal": 55538.07,
+  "extra": 42546.61,
+  "total": 98084.68,
+  "source": "강남구 고시 제2026-80호 산출근거"
+ },
+ "build_cost": {
+  "name": "목동4단지 총공사비",
+  "gfa": 536434,
+  "unit": 1010,
+  "reported": 16389.4,
+  "source": "https://newsis.com/view/NISX20260914_0003788928"
+ },
+ "eunma_prior": {
+  "units": [
+   2674,
+   1750
+  ],
+  "values": [
+   31.0,
+   35.0
+  ],
+  "total": 151661
+ },
+ "eunma_forward": {
+  "site": 222152.3,
+  "far": 331.92,
+  "price": 9400,
+  "public_m2": 98084.68,
+  "public_cost_m2": 223.7,
+  "units": 5893,
+  "build_cost": 930,
+  "gfa_per_unit_ref": 220.2,
+  "revenue": 207100,
+  "cost": 81016
+ },
+ "cost_cases": [
+  {
+   "name": "개포우성1·2차",
+   "type": "재건축",
+   "stage": "정비계획안 추정 2026-02",
+   "build": 10373,
+   "total": 13254.33,
+   "items": null,
+   "note": "공사비는 '약 850만원/3.3㎡, 약 1조 373억원'",
+   "source": "https://www.gncouncil.go.kr/attach/council_text/332/332_11.pdf"
+  },
+  {
+   "name": "반포주공2단지",
+   "type": "재건축",
+   "stage": "관리처분 2005-09",
+   "build": 5511.95615,
+   "total": 7790,
+   "items": {
+    "설계·감리": 126.63426,
+    "보상": 1301.1662,
+    "관리": 29.2,
+    "부대경비": 721.04339,
+    "예비비": 100
+   },
+   "note": "20년 전 자료. 부대경비 안에 금융비가 있는지는 나와 있지 않음",
+   "source": "서울고법 2007나73262 판결 https://www.law.go.kr/LSW/precInfoP.do?precSeq=71103"
+  },
+  {
+   "name": "안양 진흥",
+   "type": "재건축",
+   "stage": "변경안 2023-08",
+   "build": 6072,
+   "total": 9058,
+   "items": {
+    "이주비 이자": 536,
+    "사업비 대출이자": 100,
+    "법인세 등": 460,
+    "나머지(내역 비공개)": 1890
+   },
+   "note": "새 이름은 안양역푸르지오더샵. 당초 7,772억원에서 16.5% 증가",
+   "source": "https://v.daum.net/v/WCSYpl9ris"
+  },
+  {
+   "name": "여의도 대교",
+   "type": "재건축",
+   "stage": "관리처분 2026-03",
+   "build": 7987,
+   "total": 17177.79157,
+   "items": null,
+   "note": "공사비는 2025-11 수주액. 나머지 9,191억원의 내역은 공개되지 않음",
+   "source": "https://www.arunews.com/news/articleView.html?idxno=60262 · https://www.newsway.co.kr/news/view?ud=2025111516373439770"
+  },
+  {
+   "name": "광주 임동2구역",
+   "type": "재개발",
+   "stage": "관리처분",
+   "build": 1175.61,
+   "total": 1563.06,
+   "items": {
+    "기반시설": 26.29,
+    "보상": 111.0,
+    "관리": 141.78,
+    "기타": 108.38
+   },
+   "note": "이 프로그램 관리·기타 비율의 근거",
+   "source": "doi:10.30902/jrea.2025.11.1.153"
+  },
+  {
+   "name": "인천 송림초교주변",
+   "type": "주거환경개선",
+   "stage": "관리처분안 2017-11",
+   "build": 3568.7082,
+   "total": 4763.05125,
+   "items": {
+    "기반시설": 76.15788,
+    "설계·감리": 139.97248,
+    "보상": 493.5163,
+    "용역·행정·부담금": 105.97855,
+    "세금": 12.87453,
+    "간접비": 191.5513,
+    "예비비": 35,
+    "기타": 29.39251,
+    "금융비용": 109.8995
+   },
+   "note": "공공(인천도시공사) 시행이라 금리가 낮음",
+   "source": "https://www.ih.co.kr/attach/iduc_kr/songrim5.pdf"
+  }
+ ],
+ "gfa_cases": [
+  {
+   "name": "목동4단지",
+   "gfa": 536434.1,
+   "site": 97278,
+   "far": 299.94
+  },
+  {
+   "name": "여의도 대교",
+   "gfa": 235744.86250000002,
+   "site": 26869.5,
+   "far": 469.99
+  },
+  {
+   "name": "개포우성1·2차",
+   "gfa": 403424.27529411763,
+   "site": 90083.2,
+   "far": 299.78
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+port = 8511
+maxUploadSize = 5
+
+[theme.light]
+primaryColor = "#2370cd"
+
+[theme.dark]
+primaryColor = "#338ced"

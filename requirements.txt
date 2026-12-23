@@ -1,0 +1,4 @@
+# Python 3.10+ (3.10.5 checked)
+streamlit==1.65.0
+pandas==2.3.3
+openpyxl==3.1.5
