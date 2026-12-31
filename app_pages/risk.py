@@ -16,15 +16,15 @@ def f_ratio(q):
     return m.run(q)["ratio"] * 100
 
 
-def f_mine(q):
-    r = m.run(q)
+def f_mine(q, r=None):
+    r = r or m.run(q)
     return m.contribution(h["value"], m.unit_price(q, q["new"][h["new"]], True), r["ratio"])
 
 
 view = st.segmented_control("무엇을 볼까요?", ["비례율(%)", "내 분담금(억원)"], default="비례율(%)", required=True,
                             key="risk_view")
 is_ratio = view.startswith("비례율")
-metric, now = (f_ratio, res["ratio"] * 100) if is_ratio else (f_mine, f_mine(p))
+metric, now = (f_ratio, res["ratio"] * 100) if is_ratio else (f_mine, f_mine(p, res))
 fmt = (lambda v: f"{v:.1f}%") if is_ratio else (lambda v: f"{v:+.2f}")
 
 st.subheader("공사비와 일반분양가가 함께 바뀌면")
@@ -91,9 +91,10 @@ growth = st.slider("늦어지는 동안 공사비 상승률(%/년)", 0.0, 10.0, 
                    help="5.1%는 건설공사비지수(2020년 100 → 2026년 7월 138.59)의 연평균입니다. 분양가는 그대로 둡니다.")
 d = []
 for y in (0, 1, 2, 3):
-    r = m.run(m.delayed(p, y, growth))
+    q = m.delayed(p, y, growth)
+    r = m.run(q)
     d.append({"지연": "예정대로" if y == 0 else f"{y}년 지연", "비례율 %": r["ratio"] * 100,
-              "내 분담금 억원": f_mine(m.delayed(p, y, growth)), "총사업비 억원": r["cost_total"],
+              "내 분담금 억원": f_mine(q, r), "총사업비 억원": r["cost_total"],
               "대출이자 억원": r["cost"]["사업비 대출이자"]})
 st.dataframe(pd.DataFrame(d), hide_index=True, alt="사업 지연에 따른 비례율과 분담금", column_config={
     "비례율 %": st.column_config.NumberColumn(format="%.1f"), "내 분담금 억원": st.column_config.NumberColumn(format="%+.2f"),

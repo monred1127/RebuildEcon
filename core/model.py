@@ -13,7 +13,6 @@
 """
 from __future__ import annotations
 
-import copy
 import math
 
 PY = 3.3058           # 1평 = 3.3058㎡
@@ -316,16 +315,21 @@ def irr(flow):
     """월 현금흐름의 연 환산 내부수익률(%). 부호가 바뀌지 않으면 None."""
     if not (min(flow) < 0 < max(flow)):
         return None
-    f = lambda a: sum(x / (1 + a) ** (i / 12) for i, x in enumerate(flow))
+    items = [(i / 12, x) for i, x in enumerate(flow) if x]
+    f = lambda a: sum(x / (1 + a) ** y for y, x in items)
     lo, hi = -0.95, 5.0
-    if f(lo) * f(hi) > 0:
+    f_lo = f(lo)
+    if f_lo * f(hi) > 0:
         return None
     for _ in range(200):
         mid = (lo + hi) / 2
-        if f(lo) * f(mid) <= 0:
+        if mid in (lo, hi):                              # 더 좁힐 수 없을 만큼 수렴
+            break
+        f_mid = f(mid)
+        if f_lo * f_mid <= 0:
             hi = mid
         else:
-            lo = mid
+            lo, f_lo = mid, f_mid
     return (lo + hi) / 2 * 100
 
 
@@ -336,7 +340,7 @@ def household(p, res, h):
     이주~준공 동안은 두 경우 모두 월세를 내므로 서로 지워진다. 그래서 이주 중 월세는 '필요현금'에는 넣고
     '매도 대비 손익'에는 넣지 않는다.
     """
-    e, t = p["existing"][h["old"]], p["new"][h["new"]]
+    t = p["new"][h["new"]]
     prep, start, end, T = int(p["prep_m"]), res["start"], res["end"], res["months"]
     price = unit_price(p, t, True)
     right = h["value"] * res["ratio"]
@@ -383,9 +387,8 @@ def household(p, res, h):
 
 # ---------------------------------------------------------------- 민감도
 def with_(p, **kw):
-    q = copy.deepcopy(p)
-    q.update(kw)
-    return q
+    """일부 값만 바꾼 새 입력. 표와 목록은 원본과 함께 쓰므로 결과를 직접 고치지 말고 새 값을 넘긴다."""
+    return {**p, **kw}
 
 
 def delayed(p, years, growth):
@@ -433,20 +436,20 @@ def tornado(p, metric):
 
 
 # ---------------------------------------------------------------- 재건축·리모델링·유지 비교
-def compare(p, res, h, c):
+def compare(p, res, h, c, hh=None):
     """한 세대 기준 세 가지 선택의 분석기간 순가치(현재가치, 억원)와 탄소(tCO2e).
 
     순가치 = PV(기간 말 자산가치) + PV(더 좋은 집에 사는 가치) - PV(분담금·공사비·이자·월세·이사·부담금·수선·에너지)
     신축·리모델링이 만든 시세 차이는 각각 수명(life_new, life_rm) 동안 직선으로 사라진다. 사라지는 동안 누리는
     거주가치는 지금 집의 월세/시세 비율을 남은 시세 차이에 곱해 더한다(넣지 않으면 새 집 쪽이 부당하게 불리하다).
-    수선비·에너지비·거주가치는 물가상승률 infl로 오른다.
+    수선비·에너지비·거주가치는 물가상승률 infl로 오른다. hh는 이미 계산한 household() 결과(없으면 계산한다).
     """
     e, t = p["existing"][h["old"]], p["new"][h["new"]]
     N = int(c["horizon"] * 12)
     g, d = (1 + h["growth"] / 100) ** (1 / 12), (1 + h["disc"] / 100) ** (1 / 12)
     w = (1 + c["infl"] / 100) ** (1 / 12)
     pv = lambda f: sum(x / d ** i for i, x in enumerate(f))
-    hh = household(p, res, h)
+    hh = hh or household(p, res, h)
     if N < res["months"]:
         raise ModelError(f"분석기간은 재건축이 끝나는 {res['months'] / 12:.1f}년보다 길어야 합니다.")
     ef = c["elec_share"] * c["ef_elec"] + (1 - c["elec_share"]) * c["ef_gas"]

@@ -56,22 +56,28 @@ def aged_price(h, c, age):
     return h["market_now"] + (h["market_new"] - h["market_now"]) * max(0.0, 1 - age / c["life_new"])
 
 
-def one(p, h, c, case, growth=None, cost_growth=None):
-    """한 경우의 결과(억원, 오늘 물가)."""
+def _setup(p, h, c, case, end=None):
+    """집값·공사비 상승률과 무관한 준비: (시작 시점 년, 사업, 내 세대). end는 지금 사업의 준공월(없으면 계산)."""
+    hh = dict(h)
+    if case != "다시":
+        return (0.0 if case == "지금" else float(c["gen_years"])), p, hh
+    years = (m.run(p)["end"] if end is None else end) / 12 + c["gen_years"]
+    base = second_project(p, h, c)
+    # 세대수가 0인 평형은 빠지므로 내 평형의 순번을 다시 찾는다
+    idx = min(sum(t["total"] > 0 for t in p["new"][:h["new"]]), len(base["existing"]) - 1)
+    hh.update(old=idx, new=idx, value=base["existing"][idx]["value"])
+    return years, base, hh
+
+
+def one(p, h, c, case, growth=None, cost_growth=None, setup=None):
+    """한 경우의 결과(억원, 오늘 물가). 상승률만 바꿔 되풀이할 때는 setup에 _setup() 결과를 넘긴다."""
     g = h["growth"] if growth is None else growth
     cg = c["cost_growth"] if cost_growth is None else cost_growth
-    years = {"지금": 0.0, "미루기": float(c["gen_years"]),
-             "다시": m.run(p)["end"] / 12 + c["gen_years"] if case == "다시" else 0.0}[case]
-    base, hh = p, dict(h)
-    if case == "다시":
-        base = second_project(p, h, c)
-        # 세대수가 0인 평형은 빠지므로 내 평형의 순번을 다시 찾는다
-        idx = min(sum(t["total"] > 0 for t in p["new"][:h["new"]]), len(base["existing"]) - 1)
-        hh.update(old=idx, new=idx, value=base["existing"][idx]["value"])
+    years, base, hh = setup or _setup(p, h, c, case)
     price, cost, w = ((1 + x / 100) ** years for x in (g, cg, c["infl"]))
     q = m.with_(scaled(base, price, cost), rechobi_on=False)
     r = m.run(q)
-    hh.update(value=hh["value"] * price, rent=h["rent"] * w, moving=h["moving"] * w)
+    hh = dict(hh, value=hh["value"] * price, rent=h["rent"] * w, moving=h["moving"] * w)
     s = m.household(q, r, hh)
     old = aged_price(h, c, c["gen_years"] + r["end"] / 12) if case == "다시" else h["market_now"]
     gain = (h["market_new"] - old) * price
@@ -86,7 +92,8 @@ def one(p, h, c, case, growth=None, cost_growth=None):
 def scenarios(p, h, c):
     """[(이름, 집값, 공사비, {경우: 남는 값})]. 첫 줄은 지금 입력값."""
     rows = [("지금 입력값", h["growth"], c["cost_growth"])] + list(SCENARIOS)
-    return [(n, g, cg, {k: one(p, h, c, k, g, cg)["남는 값"] for k in ("미루기", "다시")}) for n, g, cg in rows]
+    ready = {k: _setup(p, h, c, k) for k in ("미루기", "다시")}
+    return [(n, g, cg, {k: one(p, h, c, k, g, cg, s)["남는 값"] for k, s in ready.items()}) for n, g, cg in rows]
 
 
 def verdict(base, others):
@@ -114,16 +121,22 @@ def _root(f, lo, hi):
 
 def needed_far(p, h, c):
     """다시 재건축할 때 남는 값이 0이 되는 허용 용적률(%). 1,000%까지 없으면 None."""
-    used = m.far_check(p)["far_used"]
-    return _root(lambda x: one(p, h, dict(c, far_future=x), "다시")["남는 값"], used, max(1000.0, used * 2))
+    used, end = m.far_check(p)["far_used"], m.run(p)["end"]
+
+    def left(far):
+        cc = dict(c, far_future=far)
+        return one(p, h, cc, "다시", setup=_setup(p, h, cc, "다시", end))["남는 값"]
+
+    return _root(left, used, max(1000.0, used * 2))
 
 
 def needed_growth(p, h, c, case):
     """남는 값이 0이 되는 집값 상승률(%/년). 0~15% 안에 없으면 None."""
-    return _root(lambda x: one(p, h, c, case, growth=x)["남는 값"], 0.0, 15.0)
+    ready = _setup(p, h, c, case)
+    return _root(lambda x: one(p, h, c, case, growth=x, setup=ready)["남는 값"], 0.0, 15.0)
 
 
 def lasting(p, res, h, c, last=60):
     """분석기간을 늘려 가며 본 재건축의 유지 대비 이득 [(연, 억원)]. 오늘 가치이며 '재건축·리모델링·유지'와 같은 계산이다."""
-    first = -(-res["months"] // 12)
-    return [(y, m.compare(p, res, h, dict(c, horizon=y))["재건축"]["유지 대비"]) for y in range(first, max(last, first) + 1)]
+    first, hh = -(-res["months"] // 12), m.household(p, res, h)
+    return [(y, m.compare(p, res, h, dict(c, horizon=y), hh)["재건축"]["유지 대비"]) for y in range(first, max(last, first) + 1)]

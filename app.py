@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """재건축 경제성 분석. 실행: streamlit run app.py"""
+import json
 import sys
 from pathlib import Path
 
@@ -13,6 +14,12 @@ ss = st.session_state
 ss.setdefault("proj", inputs.default_project())
 ss.setdefault("rev", 0)                 # 파일을 불러오거나 초기화하면 올라가 입력칸을 새로 만든다
 ss.setdefault("last_page", None)
+
+
+@st.cache_data(show_spinner=False, max_entries=8)
+def excel(project_json):
+    """결과 엑셀. 입력값이 같으면 다시 만들지 않는다."""
+    return export.workbook(json.loads(project_json))
 
 
 def reset():
@@ -64,7 +71,7 @@ with slot:                              # 입력 화면에서 바꾼 값이 바�
             st.metric("비례율", f"{r['ratio'] * 100:.1f}%", help="(총수입 − 총사업비) ÷ 종전자산. 100%보다 낮으면 권리가액이 "
                       "평가액보다 작아져 분담금이 늘어납니다.")
             st.metric("내 분담금" if hh["contrib"] >= 0 else "내 환급금", f"{abs(hh['contrib']):,.2f}억원")
-        xls = export.workbook(ss.proj)
+        xls = excel(inputs.dumps(ss.proj))
     except m.ModelError:
         st.error("입력을 확인해 주세요.", icon=":material/error:")
         xls = None
